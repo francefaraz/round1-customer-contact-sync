@@ -11,7 +11,8 @@
 - [ ] Confirm complete AI history export covers all task conversations, including this turn's ending.
 - [ ] Confirm the actual email receipt time and interview time. Deadline is the earlier of receipt +24h and interview.
 - [ ] Read the design, understand the decisions, and resolve any candidate disagreement before submitting.
-- [ ] Provide a GitHub repository URL, or attach the portable Git bundle if accepted by the interviewer.
+- [x] Private GitHub repository created: https://github.com/francefaraz/round1-customer-contact-sync.
+- [ ] Ensure all latest commits are pushed and interviewers have access, or attach the portable Git bundle if accepted.
 - [ ] Send the deliverables using **Reply All** on the original thread. No email has been sent by the assistant.
 
 ## Email draft
@@ -22,9 +23,9 @@ Hello,
 
 Please find my Round 1 submission attached/linked:
 
-- Design document: `docs/design.md` in the repository.
+- Design document: https://github.com/francefaraz/round1-customer-contact-sync/blob/main/docs/design.md
 - Full unedited AI chat history: attached exports / `ai-history/` in the repository.
-- Git repository, including commit history: [insert the actual accessible repository URL, or identify the attached `.bundle`].
+- Git repository, including commit history: https://github.com/francefaraz/round1-customer-contact-sync
 
 I have also included an optional TypeScript/Node.js fake-CRM demo. From a fresh checkout, run `npm install` followed by `npm run demo`. The rule checks run with `npm test`.
 
@@ -33,7 +34,7 @@ The design explicitly lists the assumptions that need confirmation, especially r
 Regards,
 Shaik Muneer
 
-Do not send the draft until placeholders are replaced and the chat exports are complete. The draft uses the locally configured Git name; confirm it is your preferred submission name.
+Do not send the draft until chat exports are complete and every reviewer can open the repository. It is private; provide reviewer access or attach the full Git bundle. The draft uses the locally configured Git name; confirm it is your preferred submission name.
 
 ## Sharing the repository without a hosting account
 
@@ -46,4 +47,4 @@ npm install
 npm run demo
 ```
 
-For GitHub, create an empty repository, set its actual URL as `origin`, then push `main` without squashing. Keep access suitable for everyone on the interview thread. The assistant has not created a remote repository or published this work.
+For GitHub, keep access suitable for everyone on the interview thread. The repository was created as private through the user's signed-in Chrome session. After refreshing the chat export with `npm run package -- <session-path>`, run `git push origin main` to publish the new transcript commit without squashing earlier work.

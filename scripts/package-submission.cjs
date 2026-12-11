@@ -8,6 +8,8 @@ function run(command, args) {
   if (result.status !== 0) throw new Error(`${command} exited with ${result.status}`);
 }
 if (!fs.existsSync(path.join('.git', 'HEAD'))) throw new Error('Run from the root of the assignment Git repository');
+const staged = spawnSync('git', ['diff', '--cached', '--quiet']);
+if (staged.status !== 0) throw new Error('Commit or unstage existing staged work before packaging');
 const session = process.argv[2];
 if (!session) {
   throw new Error('Supply the original task session: npm run package -- "path/to/task-session.jsonl"');
