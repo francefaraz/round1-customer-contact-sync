@@ -126,6 +126,21 @@ test('lost response retries the same immutable operation exactly once at the CRM
   } finally { await f.crm.stop(); }
 });
 
+test('a portal edit while a write is in flight keeps the newer generation pending', async () => {
+  const f = await fixture();
+  try {
+    f.service.portalEdit('Contact', 'c1', { city: 'Noida' }, 'finance', at(10));
+    f.crm.beforeWrite = () => {
+      f.service.portalEdit('Contact', 'c1', { city: 'Delhi' }, 'finance-two', at(20));
+    };
+    await f.service.drain();
+    assert.equal(f.crm.store.read().records['Contact:c1']!.fields.city, 'Delhi');
+    assert.equal(value(f.service, 'city'), 'Delhi');
+    assert.equal(f.service.snapshot().records['Contact:c1']!.dirty, false);
+    assert.equal(Object.values(f.service.snapshot().operations).length, 2);
+  } finally { await f.crm.stop(); }
+});
+
 test('outage replay recovers every intermediate edit; cursor and audit persist across reload', async () => {
   const f = await fixture();
   try {
@@ -191,6 +206,7 @@ test('shared limiter enforces rolling-second cap with concurrent callers and res
     }
   }
   assert.throws(() => new Limiter(101)); assert.throws(() => new Limiter(0));
+  assert.throws(() => new Limiter(0.5));
 });
 
 test('real HTTP request starts respect a lower demo cap', async () => {

@@ -15,3 +15,10 @@ These are implementation decisions made while working, not a reconstructed conve
 ## Questions still needing client confirmation
 
 Can the existing Salesforce deployment provide a complete, replayable field-change log, conditional writes, recoverable idempotent creates and reliable integration-write correlation? What is the clock skew bound, actual edit distribution, and permitted audit retention? The design describes consequences if these assumptions fail.
+
+## Review after the first passing demo
+
+- The first capacity draft counted GET/PATCH but undercounted reconciliation queries. Reduce the assumed peak from 10/s per side to 5/s per side and budget four requests per job. This is a workload assumption, not an observed client rate. Recalculate recovery using 864,216 call-equivalents and 50/s spare capacity.
+- The initial worker confirmed each write with an extra GET. Complete only the exact unchanged local generation on successful CAS instead; a newly arrived portal edit stays dirty. Add a dedicated in-flight edit regression check.
+- Fix a pacing timer race where two successive clock reads could produce a tiny negative delay. Reject fractional rate settings so the rolling-second cap has an unambiguous integer meaning.
+- The thirteen initial tests passed; the first demo also passed but exposed the timer warning. Keep that wrong turn in history rather than presenting the implementation as correct on the first attempt.

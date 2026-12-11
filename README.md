@@ -6,7 +6,7 @@ Round 1 submission workspace. The design is the main deliverable; the optional p
 - [Decision log](docs/decisions.md): actual choices and unresolved questions.
 - [Walkthrough](docs/walkthrough.md): a ten-minute explanation and review questions.
 - [Submission checklist](submission/checklist.md): remaining human actions and email draft.
-- [AI history](ai-history/README.md): full unedited export must be added before submission.
+- [AI history](ai-history/README.md): original task-message export, with final refresh instructions.
 
 ## Run
 
@@ -21,4 +21,4 @@ npm run demo
 
 ## Submission status
 
-The original brief is preserved as `Round1-Problem Statement.html`. All commits should be kept. The AI history export and final delivery are required human handoff steps; do not describe this repository as fully submitted until those are done.
+The original brief is preserved as `Round1-Problem Statement.html`. All commits should be kept. Refresh the AI history after the last working reply using the command in `ai-history/README.md`, then share the Git repository or generated `.bundle` and submit via Reply All. No remote repository has been published and no email has been sent.

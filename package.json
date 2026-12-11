@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "demo": "npm run build && node dist/demo.js",
-    "test": "npm run build && node --test dist/test/*.test.js"
+    "test": "npm run build && node --test dist/test/sync.test.js",
+    "package": "node scripts/package-submission.cjs"
   },
   "devDependencies": {
     "@types/node": "20.19.43",

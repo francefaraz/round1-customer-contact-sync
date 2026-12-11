@@ -102,7 +102,13 @@ export class SyncService {
         };
         this.store.transaction(s => { s.operations[operation.id] = operation; });
         await this.deliver(operation);
-        // Keep dirty until a fresh read confirms equality. A concurrent edit cannot be cleared here.
+        this.store.transaction(s => {
+          if (s.operations[operation.id]!.status === 'applied' && s.records[key]!.generation === generation) {
+            s.records[key]!.dirty = false;
+          }
+        });
+        // CAS succeeded against the read snapshot; clear only that exact local generation.
+        // A later remote human event will be discovered by webhook/replay and mark work again.
       }
       throw new Error('Drain exhausted round budget; work remains durable');
     } finally { this.running = false; }
