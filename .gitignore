@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.demo-data/
+.test-data/
+submission/*.bundle
+submission/*.zip
+*.tmp
