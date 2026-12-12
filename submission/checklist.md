@@ -8,6 +8,7 @@
 - [x] Optional fake-CRM TypeScript demo and rule checks are present.
 - [x] Ten-minute walkthrough: `docs/walkthrough.md`.
 - [x] Genuine local task-message export and reproducible refresh/package scripts.
+- [x] Full-history Git bundle verified by cloning it into a new directory and running installation plus demo.
 - [ ] Confirm complete AI history export covers all task conversations, including this turn's ending.
 - [ ] Confirm the actual email receipt time and interview time. Deadline is the earlier of receipt +24h and interview.
 - [ ] Read the design, understand the decisions, and resolve any candidate disagreement before submitting.

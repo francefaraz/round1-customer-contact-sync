@@ -9,6 +9,7 @@ The code is a rule demonstration against a fake CRM. These checks do not establi
 - `npm run demo` on Node.js 24.14.1: every printed rule check passed, without the earlier timer warning.
 - Compiled tests on Node.js 20.19.0: 14/14 passing.
 - Compiled demo on Node.js 20.19.0: every printed rule check passed, including the real child-process restart.
+- Fresh clone from the full-history Git bundle: `npm install --no-audit --no-fund` followed by `npm run demo` completed successfully. The new checkout built from TypeScript and passed every printed rule check without relying on this workspace's `node_modules` or `dist`.
 
 ## What the checks cover
 
