@@ -1,10 +1,10 @@
 {
-  "exportedAt": "2026-12-12T18:16:20.553Z",
+  "exportedAt": "2026-12-12T18:28:28.280Z",
   "sessionId": "01a2605b-71b0-7e23-b3ed-1d772ccbefdd",
-  "messages": 26,
+  "messages": 30,
   "firstMessageAt": "2026-12-10T14:28:57.421Z",
-  "lastMessageAt": "2026-12-11T20:02:06.075Z",
-  "sha256": "1586135ca9241ba5f8a201b14695510acf9c2ba2d8c82553e0b41d22ea6a3564",
+  "lastMessageAt": "2026-12-12T18:20:23.873Z",
+  "sha256": "fa543cd4321e96919bee388c7c400886f6792027a5bb9d7bec57e65c6afe41d6",
   "scope": "All logged user/assistant visible messages through lastMessageAt; no system/developer/internal reasoning records. Tool events are not chat message bodies.",
   "note": "Refresh after this working turn ends so the concluding reply is included. Other task conversations, if any, need separate original exports."
 }
